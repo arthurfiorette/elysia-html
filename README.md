@@ -26,6 +26,11 @@ import { Elysia } from 'elysia'
 import { html } from '@elysia/html'
 import { Suspense } from '@kitajs/html/suspense'
 
+async function SlowComponent() {
+	await new Promise((resolve) => setTimeout(resolve, 1000))
+	return <p>Loaded</p>
+}
+
 new Elysia()
 	.use(html())
 	.get('/', () => (

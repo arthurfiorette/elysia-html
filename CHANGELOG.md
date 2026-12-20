@@ -17,6 +17,7 @@ Breaking Change:
 - `@kitajs/html@^5` is now a required peer dependency, `@kitajs/ts-html-plugin` is no longer installed
 - remove `Html`, `createElement` and the `@elysia/html/h` entry, use `jsxImportSource: "@kitajs/html"`
 - remove `stream()`, use `html((rid) => ...)`
+- remove `handleHtml` from `@elysia/html/handler`, use the `html()` context helper
 - remove `@elysia/html/htmx` and `@elysia/html/hotwire`, use `/// <reference types="@kitajs/html/htmx" />`
 - remove `autoDoctype: 'full'`, `true` already applies to automatically detected responses
 - default content type is now `text/html; charset=utf-8`
