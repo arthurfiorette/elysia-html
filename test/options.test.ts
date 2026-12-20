@@ -105,12 +105,15 @@ describe('options', () => {
 		)
 	})
 
-	it('rejects empty request ids', async () => {
-		const app = new Elysia()
-			.use(html({ genRequestId: () => '' }))
-			.get('/', ({ html }) => html('<div></div>'))
+	it.each([false, true])(
+		'rejects empty request ids with autoSuspense: %p',
+		async (autoSuspense) => {
+			const app = new Elysia()
+				.use(html({ autoSuspense, genRequestId: () => '' }))
+				.get('/', ({ html }) => html('<div></div>'))
 
-		const res = await app.handle(request('/'))
-		expect(res.status).toBe(500)
-	})
+			const res = await app.handle(request('/'))
+			expect(res.status).toBe(500)
+		}
+	)
 })

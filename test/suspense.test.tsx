@@ -13,7 +13,13 @@ const req = (path: string, init?: RequestInit) =>
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
-async function Slow({ ms = 10, text = 'loaded' }: { ms?: number; text?: string }) {
+async function Slow({
+	ms = 10,
+	text = 'loaded'
+}: {
+	ms?: number
+	text?: string
+}) {
 	await sleep(ms)
 	return <p safe>{text}</p>
 }
@@ -213,11 +219,7 @@ describe('Suspense', () => {
 		}
 
 		const app = new Elysia().use(html()).get('/', ({ rid }) => (
-			<Suspense
-				rid={rid}
-				fallback={<i>loading</i>}
-				catch={<b>error</b>}
-			>
+			<Suspense rid={rid} fallback={<i>loading</i>} catch={<b>error</b>}>
 				<Fail />
 			</Suspense>
 		))
@@ -322,14 +324,27 @@ describe('status', () => {
 		expect(res.headers.get('content-type')).toBe('text/html; charset=utf-8')
 	})
 
-	it('keeps a content type set by the handler', async () => {
-		const app = new Elysia().use(html()).get('/', ({ html, set }) => {
-			set.headers['content-type'] = 'application/xhtml+xml'
-			return html(<div>x</div>)
-		})
+	it.each(['content-type', 'Content-Type'])(
+		'keeps a content type set by the handler as %s',
+		async (name) => {
+			const app = new Elysia()
+				.use(html())
+				.get('/html', ({ html, set }) => {
+					set.headers[name] = 'application/xhtml+xml'
+					return html(<div>x</div>)
+				})
+				.get('/status', ({ set }) => {
+					set.headers[name] = 'application/xhtml+xml'
+					return status(404, <div>x</div>)
+				})
 
-		const res = await app.handle(req('/'))
+			for (const path of ['/html', '/status']) {
+				const res = await app.handle(req(path))
 
-		expect(res.headers.get('content-type')).toBe('application/xhtml+xml')
-	})
+				expect(res.headers.get('content-type')).toBe(
+					'application/xhtml+xml'
+				)
+			}
+		}
+	)
 })

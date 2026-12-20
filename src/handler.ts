@@ -203,18 +203,37 @@ function responseInit(
 	req: HtmlRequest,
 	runtime: HtmlRuntime,
 	status: HtmlStatus | undefined
-): ResponseInit | undefined {
-	// A content type set by the handler wins, Elysia merges it into the response.
-	const keepType = 'content-type' in req.set.headers
+): ResponseInit {
+	// A content type set by the handler wins.
+	const setKey = contentTypeKey(req.set.headers)
+	const type =
+		setKey === undefined ? undefined : String(req.set.headers[setKey])
 
-	if (!status) return keepType ? undefined : runtime.init
+	if (!status)
+		return type === undefined
+			? runtime.init
+			: { headers: { 'content-type': type } }
 
 	const headers: Record<string, string> = { ...status.headers }
+	const statusKey = contentTypeKey(headers)
 
-	if (!keepType && !('content-type' in headers))
+	if (type !== undefined) {
+		if (statusKey !== undefined) delete headers[statusKey]
+		headers['content-type'] = type
+	} else if (statusKey === undefined)
 		headers['content-type'] = runtime.contentType
 
 	return { status: status.status, headers }
+}
+
+/** Header objects are plain records here, so names may use any casing. */
+function contentTypeKey(headers: Record<string, unknown>) {
+	if ('content-type' in headers) return 'content-type'
+
+	for (const key in headers)
+		if (key.toLowerCase() === 'content-type') return key
+
+	return undefined
 }
 
 /**
@@ -225,7 +244,11 @@ function responseInit(
  * The captured `data` identity prevents an old response from aborting a newer
  * request that reuses the same ID.
  */
-function observeSuspense(request: Request, data: RequestData, stream: Readable) {
+function observeSuspense(
+	request: Request,
+	data: RequestData,
+	stream: Readable
+) {
 	const signal = request.signal
 
 	if (signal.aborted) return abort()

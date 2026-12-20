@@ -43,11 +43,18 @@ export function html(options: HtmlOptions = {}) {
 	if (autoSuspense)
 		// Wraps the whole fetch so hooks, the handler and response mapping share
 		// the same async-local request ID used by AutoSuspense.
-		instance.wrap((fetch) => (request: Request, ...rest: any[]) =>
-			runWithAutoSuspense(requestId(request), () =>
-				fetch(request, ...rest)
-			)
-		)
+		instance.wrap((fetch) => (request: Request, ...rest: any[]) => {
+			let rid: string | number
+
+			try {
+				rid = requestId(request)
+			} catch {
+				// derive throws it again, inside Elysia's error handling.
+				return fetch(request, ...rest)
+			}
+
+			return runWithAutoSuspense(rid, () => fetch(request, ...rest))
+		})
 
 	const withHtml = instance.derive(
 		'plugin',
@@ -78,7 +85,11 @@ export function html(options: HtmlOptions = {}) {
 				if (typeof responseValue === 'string') {
 					if (!detect(responseValue)) return
 
-					return renderHtml(responseValue, { rid, request, set }, runtime)
+					return renderHtml(
+						responseValue,
+						{ rid, request, set },
+						runtime
+					)
 				}
 
 				if (

@@ -13,8 +13,8 @@ export function isHtml(this: void, value?: unknown): value is string {
 	let start = 0
 	let end = value.length - 1
 
-	while (start <= end && value.charCodeAt(start) <= 32) start++
-	while (end >= start && value.charCodeAt(end) <= 32) end--
+	while (start <= end && isSpace(value, start)) start++
+	while (end >= start && isSpace(value, end)) end--
 
 	return (
 		// Minimum html is 7 characters long: <a></a>
@@ -22,6 +22,15 @@ export function isHtml(this: void, value?: unknown): value is string {
 		value.charCodeAt(start) === 60 /* < */ &&
 		value.charCodeAt(end) === 62 /* > */
 	)
+}
+
+const whitespace = /\s/
+
+/** Skips what `trim()` skips, such as a BOM, testing the regex only above ASCII. */
+function isSpace(value: string, index: number) {
+	const code = value.charCodeAt(index)
+
+	return code <= 32 || (code > 127 && whitespace.test(value[index]!))
 }
 
 /**

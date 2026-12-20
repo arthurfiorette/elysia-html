@@ -16,6 +16,7 @@ describe('isHtml', () => {
 		// Should trim() by default
 		expect(isHtml('   <h1>Hi</h1>    ')).toBe(true)
 		expect(isHtml(' \n   \n\n  <h1>Hi</h1> \n\n    \n   \n   ')).toBe(true)
+		expect(isHtml('\uFEFF<html></html>\u00A0')).toBe(true)
 	})
 
 	it('detects html with JSX', () => {
