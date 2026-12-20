@@ -5,7 +5,7 @@
     "": {
       "name": "@elysiajs/html",
       "devDependencies": {
-        "@kitajs/html": "^5.0.0",
+        "@kitajs/html": "^5.0.1",
         "@types/bun": "^1.3.14",
         "elysia": "^2.0.0-rc.3",
         "eslint": "9.6.0",
@@ -13,7 +13,7 @@
         "typescript": "^6.0.3",
       },
       "peerDependencies": {
-        "@kitajs/html": "^5.0.0",
+        "@kitajs/html": "^5.0.1",
         "@kitajs/html-cli": "^5.0.0",
         "elysia": ">= 2.0.0-exp.23",
       },
@@ -63,7 +63,7 @@
 
     "@jridgewell/trace-mapping": ["@jridgewell/trace-mapping@0.3.31", "", { "dependencies": { "@jridgewell/resolve-uri": "^3.1.0", "@jridgewell/sourcemap-codec": "^1.4.14" } }, "sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw=="],
 
-    "@kitajs/html": ["@kitajs/html@5.0.0", "", { "dependencies": { "csstype": "3.2.4" } }, "sha512-Gt2ADbtCx2He4drBjwiHvcWhh2VB94WiLIa5fT9lBIOOYz/WW8p/gZswTd/43nOZSv0TcaNy9DfgZdZRW2+1sQ=="],
+    "@kitajs/html": ["@kitajs/html@5.0.1", "", { "dependencies": { "csstype": "3.2.4" } }, "sha512-DW/8LCW0CDiJZKXHAOBMyigcn7yWs8R5pCvsy0ZzqYrHCkR8xCBXTrYSjwsrWv6BxDimboi2nwR3C1ROVhvQFA=="],
 
     "@napi-rs/wasm-runtime": ["@napi-rs/wasm-runtime@1.1.6", "", { "dependencies": { "@tybys/wasm-util": "^0.10.3" }, "peerDependencies": { "@emnapi/core": "^1.7.1", "@emnapi/runtime": "^1.7.1" } }, "sha512-ZLv/JdUfkvOy9eCnnBaGfiO+XimbjebAeO+MRQqD/B+FR1tnRN0tpKSJHRbE8sFfS6aqsXZ67TQjfwfsxULVbg=="],
 
